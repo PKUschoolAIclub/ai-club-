@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新闻动态 | 北大附中人工智能社团</title>
+  <meta name="description" content="北大附中人工智能社团的动态：项目进展、社团安排与活动记录。">
+  <meta name="theme-color" content="#f4f8fd">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="news">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">首页</a> / 动态</p>
+        <h1>新闻与公告</h1>
+        <p>社课安排、活动回顾、招新通知与项目进展。所有正式通知都会先发布在这里。</p>
+      </div>
+      <aside class="hero-aside" aria-hidden="true">
+        <p class="hero-aside-label">// RECENT</p>
+        <div class="hero-aside-tags">
+          <span>1000+ 日活</span><span>3D 地图</span><span>小工具集</span>
+        </div>
+        <p class="hero-aside-note">问答助手、校园 3D 地图、校园小工具集都已上线。</p>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="news-grid" id="news-list"></div>
+      </div>
+    </section>
+
+    <dialog class="modal" id="news-dialog" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <div class="modal-meta">
+            <span class="tag tag-mint" data-modal-cat></span>
+          </div>
+          <h3 id="modal-title" data-modal-title></h3>
+        </div>
+        <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body" data-modal-body></div>
+    </dialog>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

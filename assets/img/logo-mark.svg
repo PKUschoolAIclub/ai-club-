@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="520" viewBox="330 35 490 520" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">北大附中 · Ai社团</title>
+  <desc id="logo-description">Vector reconstruction of the supplied logo. Blue gradient emblem and outlined lettering; no embedded bitmap or font dependency.</desc>
+  <defs>
+    <linearGradient id="main-left" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="545" color-interpolation="sRGB">
+      <stop offset="0%" stop-color="#57c0e3"/>
+      <stop offset="2.61%" stop-color="#55bee7"/>
+      <stop offset="6.627%" stop-color="#3cc0ed"/>
+      <stop offset="10.643%" stop-color="#2abdf0"/>
+      <stop offset="14.659%" stop-color="#27b9ed"/>
+      <stop offset="18.675%" stop-color="#30a7e1"/>
+      <stop offset="22.691%" stop-color="#3399d6"/>
+      <stop offset="27.711%" stop-color="#2e87c9"/>
+      <stop offset="32.731%" stop-color="#287dc0"/>
+      <stop offset="38.755%" stop-color="#2578b9"/>
+      <stop offset="45.783%" stop-color="#2778bc"/>
+      <stop offset="52.811%" stop-color="#2a7bc0"/>
+      <stop offset="59.839%" stop-color="#297ec1"/>
+      <stop offset="66.867%" stop-color="#297dc0"/>
+      <stop offset="72.892%" stop-color="#297dbf"/>
+      <stop offset="77.912%" stop-color="#2a85c4"/>
+      <stop offset="82.932%" stop-color="#2f93d2"/>
+      <stop offset="86.948%" stop-color="#2da3dc"/>
+      <stop offset="90.964%" stop-color="#2eafe5"/>
+      <stop offset="94.98%" stop-color="#33b8ea"/>
+      <stop offset="100%" stop-color="#36bce4"/>
+    </linearGradient>
+    <linearGradient id="main-right" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="545" color-interpolation="sRGB">
+      <stop offset="0%" stop-color="#4fbcde"/>
+      <stop offset="2.61%" stop-color="#43bee8"/>
+      <stop offset="6.627%" stop-color="#2cbaea"/>
+      <stop offset="10.643%" stop-color="#25b3ed"/>
+      <stop offset="14.659%" stop-color="#33a0db"/>
+      <stop offset="18.675%" stop-color="#3191cf"/>
+      <stop offset="22.691%" stop-color="#2882c4"/>
+      <stop offset="27.711%" stop-color="#2674bb"/>
+      <stop offset="32.731%" stop-color="#1e6ab2"/>
+      <stop offset="38.755%" stop-color="#1e65af"/>
+      <stop offset="45.783%" stop-color="#1d61ac"/>
+      <stop offset="52.811%" stop-color="#1e5fac"/>
+      <stop offset="59.839%" stop-color="#1e60ad"/>
+      <stop offset="66.867%" stop-color="#1f64af"/>
+      <stop offset="72.892%" stop-color="#206cb1"/>
+      <stop offset="77.912%" stop-color="#2575b9"/>
+      <stop offset="82.932%" stop-color="#2b85c4"/>
+      <stop offset="86.948%" stop-color="#2e94d0"/>
+      <stop offset="90.964%" stop-color="#2fa4dc"/>
+      <stop offset="94.98%" stop-color="#2bb2e6"/>
+      <stop offset="100%" stop-color="#33b6e9"/>
+    </linearGradient>
+    <linearGradient id="i-left" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="470" color-interpolation="sRGB">
+      <stop offset="0%" stop-color="#5abdda"/>
+      <stop offset="5.437%" stop-color="#45bfec"/>
+      <stop offset="11.348%" stop-color="#2dbced"/>
+      <stop offset="17.258%" stop-color="#21b6e7"/>
+      <stop offset="21.986%" stop-color="#2babe1"/>
+      <stop offset="27.896%" stop-color="#3196d2"/>
+      <stop offset="33.806%" stop-color="#2c88c9"/>
+      <stop offset="40.898%" stop-color="#2a78bc"/>
+      <stop offset="47.991%" stop-color="#256eb3"/>
+      <stop offset="55.083%" stop-color="#226bb0"/>
+      <stop offset="62.175%" stop-color="#1f69ad"/>
+      <stop offset="69.267%" stop-color="#1c6dad"/>
+      <stop offset="76.359%" stop-color="#2276b1"/>
+      <stop offset="83.452%" stop-color="#2984c2"/>
+      <stop offset="90.544%" stop-color="#298fcc"/>
+      <stop offset="100%" stop-color="#298fcc"/>
+    </linearGradient>
+    <linearGradient id="i-right" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="470" color-interpolation="sRGB">
+      <stop offset="0%" stop-color="#68bed9"/>
+      <stop offset="5.437%" stop-color="#5cc1e3"/>
+      <stop offset="11.348%" stop-color="#52c1e9"/>
+      <stop offset="17.258%" stop-color="#3fc1ec"/>
+      <stop offset="21.986%" stop-color="#30c0f0"/>
+      <stop offset="27.896%" stop-color="#2cbbed"/>
+      <stop offset="33.806%" stop-color="#2eb0e7"/>
+      <stop offset="40.898%" stop-color="#30a0db"/>
+      <stop offset="47.991%" stop-color="#2e93d1"/>
+      <stop offset="55.083%" stop-color="#2a87c7"/>
+      <stop offset="62.175%" stop-color="#297fc2"/>
+      <stop offset="69.267%" stop-color="#297dc0"/>
+      <stop offset="76.359%" stop-color="#2b7fc3"/>
+      <stop offset="83.452%" stop-color="#2785c7"/>
+      <stop offset="90.544%" stop-color="#2e8ed0"/>
+      <stop offset="100%" stop-color="#2e8ed0"/>
+    </linearGradient>
+    <linearGradient id="main-mix" gradientUnits="userSpaceOnUse" x1="420" y1="0" x2="720" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="i-mix" gradientUnits="userSpaceOnUse" x1="692" y1="0" x2="807" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="main-shading" maskUnits="userSpaceOnUse" x="330" y="40" width="490" height="515" style="mask-type:alpha">
+      <rect x="330" y="40" width="490" height="515" fill="url(#main-mix)"/>
+    </mask>
+    <mask id="i-shading" maskUnits="userSpaceOnUse" x="685" y="40" width="130" height="440" style="mask-type:alpha">
+      <rect x="685" y="40" width="130" height="440" fill="url(#i-mix)"/>
+    </mask>
+  </defs>
+  <g id="emblem">
+    <g id="a-mark">
+      <path d="M533.4 47.4 H615.1 L809.1 545.1 H695.1 L574.0 185.7 L454.4 545.1 H338.8 Z" fill="url(#main-left)"/>
+      <path d="M533.4 47.4 H615.1 L809.1 545.1 H695.1 L574.0 185.7 L454.4 545.1 H338.8 Z" fill="url(#main-right)" mask="url(#main-shading)"/>
+    </g>
+    <g id="i-mark">
+      <path d="M691.6 47.4 H807.1 V470.0 L691.6 184.8 Z" fill="url(#i-left)"/>
+      <path d="M691.6 47.4 H807.1 V470.0 L691.6 184.8 Z" fill="url(#i-right)" mask="url(#i-shading)"/>
+    </g>
+  </g>
+</svg>

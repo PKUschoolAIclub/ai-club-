@@ -2638,7 +2638,26 @@ html { scroll-padding-top: var(--header-h); }
 .hero-meta svg { width: 16px; height: 16px; }
 #class-status.is-live { color: #087761; font-weight: 600; }
 .hero-visual { position: relative; min-width: 0; }
-.hero-visual img { width: 110%; max-width: none; margin-left: -4%; }
+.hero-visual .knot { width: 110%; max-width: none; margin-left: -4%; }
+.knot { position: relative; aspect-ratio: 6 / 5; }
+.knot img, .knot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.knot canvas, .knot.ready img { opacity: 0; }
+.knot.ready canvas { opacity: 1; }
+.knot-toggle {
+  position: absolute;
+  left: 0;
+  bottom: 1%;
+  width: 38px;
+  height: 38px;
+  background: rgba(255,255,255,.75);
+  color: #58719b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.knot-toggle svg { display: block; margin: auto; }
+.knot-toggle:hover { color: var(--mint); border-color: currentColor; }
+.knot-toggle:not(.paused) .play, .knot-toggle.paused .pause { display: none; }
 .hero-visual span { position: absolute; right: 0; bottom: 3%; color: #58719b; font: 11px var(--font-mono); letter-spacing: .11em; }
 .hero-visual::before, .hero-visual::after {
   position: absolute; content: '+'; color: #83a4d2; font: 20px var(--font-mono);
@@ -2681,7 +2700,7 @@ html { scroll-padding-top: var(--header-h); }
   .hero-copy { text-align: center; }
   .hero-actions, .hero-meta { justify-content: center; }
   .hero-visual { width: min(100%, 450px); }
-  .hero-visual img { margin: auto; width: 100%; }
+  .hero-visual .knot { margin: auto; width: 100%; }
   .stat-icon { width: 36px; height: 36px; padding: 8px; }
 }
 @media (max-width: 720px) {

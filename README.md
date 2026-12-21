@@ -18,6 +18,7 @@ pkus-ai-club/
 │  ├─ css/style.css    全部样式（含响应式与动效）
 │  ├─ js/data.js       ★ 全站文字内容（改这里就够了）
 │  ├─ js/site.js       导航/页脚注入、列表渲染、筛选、弹窗、表单
+│  ├─ js/knot.js       首页三叶结动画与播放控制
 │  └─ img/             社团徽章与书法字（见第 4 节）
 ├─ serverless/
 │  └─ wecom-proxy.js   企业微信群机器人中转（备用，当前未启用）
@@ -94,7 +95,7 @@ var NAV = [
 --radius-tag: 6px;    /* 分类与技术栈标签 */
 ```
 
-头像和状态圆点保留正圆。首页主图是本地文件 `assets/img/knot.webp`。
+头像和状态圆点保留正圆。首页三叶结由 `assets/js/knot.js` 使用 WebGL 2 实时绘制。鼠标移动可以改变视角，左下角按钮可以暂停或继续。滚出视口或切换标签页后会暂停渲染。系统开启“减少动态效果”或浏览器不支持 WebGL 2 时，默认展示 `assets/img/knot.webp`。
 
 ### 3.4 社课状态与北京时间
 

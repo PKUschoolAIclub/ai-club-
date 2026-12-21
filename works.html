@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/content.js" defer></script>
   <script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="projects">
@@ -20,7 +21,7 @@
         <p class="breadcrumb"><a href="index.html">首页</a> / 活动与项目</p>
         <h1>在做的事，<br>和做出来的东西。</h1>
         <p>
-          三个项目已经上线，两个还在推进；社课固定在每周一、周三 17:10–18:30，
+          <span id="project-summary"></span>社课固定在每周一、周三 17:10–18:30，
           地点是南楼科技大厅 x102。
         </p>
       </div>
@@ -45,7 +46,7 @@
         </div>
 
         <div class="filter-bar">
-          <p class="muted" style="font-size:13px;font-family:var(--font-mono)"><span id="works-count">5</span> 个项目 · 持续更新</p>
+          <p class="muted" style="font-size:13px;font-family:var(--font-mono)"><span id="works-count"></span> 个项目 · 持续更新</p>
         </div>
         <div class="project-grid" id="project-grid"></div>
 

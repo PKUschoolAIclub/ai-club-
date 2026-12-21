@@ -2732,3 +2732,10 @@ html { scroll-padding-top: var(--header-h); }
   .stat-icon { display: none; }
   .stat { grid-template-columns: auto; }
 }
+
+/* 管理后台发布的动态、活动和项目 */
+.news-card-top time { color: var(--dim); font: 12px var(--font-mono); }
+.activity-main p.event-info { color: var(--mint); margin-bottom: 5px; }
+.project-link { margin-top: 16px; }
+.news-card, .news-main, .activity-main, .project, .modal { overflow-wrap: anywhere; min-width: 0; }
+.activity-tags .tag, .project .tag, .stack span { max-width: 100%; white-space: normal; }

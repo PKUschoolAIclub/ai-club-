@@ -10,6 +10,27 @@
   var DATA = window.AI_CLUB || {};
   var page = document.body.getAttribute("data-page") || "home";
 
+  // 在静态站点和本地预览中共用同一份内容格式。
+  if (window.CLUB_CONTENT) {
+    var content = window.CLUB_CONTENT;
+    var today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+    DATA.news = content.news.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+    DATA.projects = content.projects;
+    DATA.activities = { upcoming: [], past: [] };
+    content.activities.forEach(function (item) {
+      var ended = item.date < today || item.status === "已结束";
+      DATA.activities[ended ? "past" : "upcoming"].push(item);
+    });
+    DATA.activities.upcoming.sort(function (a, b) { return a.date.localeCompare(b.date); });
+    DATA.activities.past.sort(function (a, b) { return b.date.localeCompare(a.date); });
+    var liveCount = DATA.projects.filter(function (p) { return p.status === "已上线"; }).length;
+    var activeCount = DATA.projects.filter(function (p) { return p.status === "进行中"; }).length;
+    DATA.stats[2].value = String(liveCount).padStart(2, "0");
+    DATA.stats[3].value = String(activeCount).padStart(2, "0");
+    var summary = document.getElementById("project-summary");
+    if (summary) summary.textContent = liveCount + " 个项目已上线，" + activeCount + " 个正在推进。";
+  }
+
   var NAV = [
     { href: "index.html", label: "首页", key: "home" },
     { href: "about.html", label: "关于", key: "about" },
@@ -240,6 +261,17 @@
       "</footer>";
   }
 
+  function activityInfo(a) {
+    var info = [a.time, a.location].filter(Boolean).join(" · ");
+    return info ? '<p class="event-info">' + esc(info) + '</p>' : "";
+  }
+
+  function projectLink(p) {
+    if (!p.url || !/^https?:\/\//i.test(p.url)) return "";
+    return '<a class="link-arrow project-link" href="' + esc(p.url) +
+      '" target="_blank" rel="noopener noreferrer">访问项目 ↗</a>';
+  }
+
   /* ---------------- 首页 ---------------- */
   function renderHome() {
     var statHost = document.getElementById("home-stats");
@@ -291,7 +323,7 @@
           return (
             '<a class="activity" href="works.html#activities">' +
             '<div class="activity-date"><strong>' + d[2] + "</strong><span>" + d[0] + "." + d[1] + "</span></div>" +
-            '<div class="activity-main"><h3>' + esc(a.title) + "</h3><p>" + esc(a.desc) + "</p>" +
+            '<div class="activity-main"><h3>' + esc(a.title) + "</h3>" + activityInfo(a) + "<p>" + esc(a.desc) + "</p>" +
             '<div class="activity-tags">' +
             a.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") +
             "</div></div>" +
@@ -313,7 +345,7 @@
       .map(function (n) {
         return (
           '<a class="news-card reveal" href="#' + esc(n.id) + '" data-news="' + esc(n.id) + '">' +
-          '<span class="news-card-top"><span class="tag tag-mint">' + esc(n.category) + "</span></span>" +
+          '<span class="news-card-top"><span class="tag tag-mint">' + esc(n.category) + "</span><time>" + fmtDate(n.date) + "</time></span>" +
           "<h3>" + esc(n.title) + "</h3>" +
           "<p>" + esc(n.excerpt) + "</p>" +
           '<span class="news-card-foot"><span>阅读全文</span><span class="arrow">→</span></span>' +
@@ -328,7 +360,7 @@
     function openNews(id) {
       var item = DATA.news.filter(function (n) { return n.id === id; })[0];
       if (!item) return;
-      dialog.querySelector("[data-modal-cat]").textContent = item.category;
+      dialog.querySelector("[data-modal-cat]").textContent = item.category + " · " + fmtDate(item.date);
       dialog.querySelector("[data-modal-title]").textContent = item.title;
       dialog.querySelector("[data-modal-body]").innerHTML = item.body
         .map(function (line) { return "<p>" + esc(line) + "</p>"; })
@@ -371,7 +403,7 @@
           return (
             '<article class="activity reveal">' +
             '<div class="activity-date"><strong>' + d[2] + "</strong><span>" + d[0] + "." + d[1] + "</span></div>" +
-            '<div class="activity-main"><h3>' + esc(a.title) + "</h3><p>" + esc(a.desc) + "</p>" +
+            '<div class="activity-main"><h3>' + esc(a.title) + "</h3>" + activityInfo(a) + "<p>" + esc(a.desc) + "</p>" +
             '<div class="activity-tags">' +
             a.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") +
             "</div></div>" +
@@ -392,7 +424,7 @@
           return (
             '<article class="activity reveal">' +
             '<div class="activity-date"><strong>' + d[2] + "</strong><span>" + d[0] + "." + d[1] + "</span></div>" +
-            '<div class="activity-main"><h3>' + esc(a.title) + "</h3><p>" + esc(a.desc) + "</p>" +
+            '<div class="activity-main"><h3>' + esc(a.title) + "</h3>" + activityInfo(a) + "<p>" + esc(a.desc) + "</p>" +
             '<div class="activity-tags">' +
             a.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") +
             "</div></div>" +
@@ -439,7 +471,7 @@
             "<h3>" + esc(p.title) + "</h3><p>" + esc(p.desc) + "</p>" +
             '<div class="stack">' +
             p.stack.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("") +
-            "</div></article>"
+            "</div>" + projectLink(p) + "</article>"
           );
         })
         .join("");
@@ -823,6 +855,15 @@
       renderNewsPage();
       renderActivities();
       renderWorks();
+      var emptyMessages = {
+        "home-news": "暂无动态", "news-list": "暂无动态",
+        "home-activities": "近期暂无活动安排", "activity-upcoming": "近期暂无活动安排",
+        "activity-past": "暂无往期活动", "project-grid": "暂无项目"
+      };
+      Object.keys(emptyMessages).forEach(function (id) {
+        var host = document.getElementById(id);
+        if (host && !host.children.length) host.innerHTML = '<p class="muted">' + emptyMessages[id] + '</p>';
+      });
       renderJoin();
       renderCommunity();
       renderContact();

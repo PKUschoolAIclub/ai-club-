@@ -22,6 +22,7 @@ pkus-ai-club/
 │  ├─ css/appearance.css   亮暗配色、封面和详情布局
 │  ├─ js/appearance.js    主题记忆与页面初始状态
 │  ├─ js/knot.js       首页三叶结动画与播放控制
+│  ├─ js/sculptures.js  动态、活动与项目、招新封面的 WebGL 2 动画
 │  └─ img/             社团徽章与书法字（见第 4 节）
 ├─ serverless/
 │  └─ wecom-proxy.js   企业微信群机器人中转（备用，当前未启用）
@@ -145,6 +146,7 @@ window.__AI_CLUB_TEST_NOW__ = Date.parse("2026-12-09T17:20:00+08:00");
 
 - 徽章是矢量 SVG，任意放大不糊；页头显示尺寸约 38px。
 - 四张封面图位于 `assets/img/`，按页面同名的 WebP 文件保存。替换时采用正方形透明背景。颗粒纹理来自 `grain.svg`。
+- 动态、活动与项目、招新三页优先实时绘制圆盘、方块和波纹环。几何形状与动作在 `sculptures.js` 的 `discs`、`blocks`、`ring` 中调整。浏览器不支持 WebGL 2 时使用原来的封面图，系统开启减少动态效果时显示静态图。
 - 若换用位图徽章（PNG），把 `logo-mark.svg` 换名并同步修改 `style.css` 与 `site.js` 中的三处引用。
 
 ---

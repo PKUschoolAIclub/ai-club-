@@ -124,6 +124,17 @@
   --travel: 6%;
 }
 .sculpture img { width: 100%; height: auto; filter: drop-shadow(0 28px 34px #123d8829); }
+.form-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cover .sculpture.live, .cover .sculpture.live img {
+  animation: none;
+  visibility: hidden;
+}
 .cover-foot, .cover nav {
   display: flex;
   align-items: center;
@@ -243,6 +254,9 @@
     bottom: 8%;
     translate: 27% 0;
     --travel: 4%;
+  }
+  .form-scene {
+    mask-image: radial-gradient(ellipse 76% 85px at 0 100%, transparent 55%, #000 100%);
   }
   .cover-foot { padding: 15px 0 20px; font-size: 12px; letter-spacing: .04em; gap: 10px; border: 0; }
   .cover-foot > span { display: none; }

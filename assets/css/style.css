@@ -447,7 +447,7 @@ ol {
 
 /* ---------- 首页 Hero ---------- */
 .hero {
-  padding: 56px 0 64px;
+  padding: 30px 0 40px;
   position: relative;
   overflow: hidden;
 }
@@ -475,6 +475,7 @@ ol {
 }
 
 .hero-grid {
+  min-height: clamp(570px, 70svh, 840px);
   display: grid;
   grid-template-columns: 1fr 1.08fr;
   gap: 24px;
@@ -1961,10 +1962,6 @@ dialog.modal::backdrop {
     padding-top: 60px;
   }
 
-  .hero-visual {
-    max-width: 560px;
-  }
-
   .split,
   .join-layout {
     grid-template-columns: 1fr;
@@ -2514,16 +2511,23 @@ html { scroll-padding-top: var(--header-h); }
 .hero-meta svg, .stat-icon { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; }
 .hero-meta svg { width: 16px; height: 16px; }
 #class-status.is-live { color: #087761; font-weight: 600; }
-.hero-visual { position: relative; min-width: 0; }
-.hero-visual .knot { width: 110%; max-width: none; margin-left: -4%; }
-.knot { position: relative; aspect-ratio: 6 / 5; }
+/* 三叶结跨出右侧边缘，播放控制留在文字一侧。 */
+.hero-copy { padding-bottom: 40px; }
+.knot {
+  position: absolute;
+  top: 49%;
+  left: 49%;
+  width: clamp(61vw, 118svh, 68vw);
+  aspect-ratio: 6 / 5;
+  translate: 0 -50%;
+}
 .knot img, .knot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .knot canvas, .knot.ready img { opacity: 0; }
 .knot.ready canvas { opacity: 1; }
 .knot-toggle {
   position: absolute;
   left: 0;
-  bottom: 1%;
+  bottom: 0;
   width: 38px;
   height: 38px;
   background: rgba(255,255,255,.75);
@@ -2535,12 +2539,14 @@ html { scroll-padding-top: var(--header-h); }
 .knot-toggle svg { display: block; margin: auto; }
 .knot-toggle:hover { color: var(--mint); border-color: currentColor; }
 .knot-toggle:not(.paused) .play, .knot-toggle.paused .pause { display: none; }
-.hero-visual span { position: absolute; right: 0; bottom: 3%; color: #58719b; font: 11px var(--font-mono); letter-spacing: .11em; }
-.hero-visual::before, .hero-visual::after {
-  position: absolute; content: '+'; color: #83a4d2; font: 20px var(--font-mono);
+.hero-visual span {
+  position: absolute;
+  left: 52px;
+  bottom: 12px;
+  color: #58719b;
+  font: 11px var(--font-mono);
+  letter-spacing: .11em;
 }
-.hero-visual::before { top: 10%; left: 5%; }
-.hero-visual::after { top: 10%; right: 0; }
 .stats { padding: 32px 0; border: 1px solid var(--border); background: #fff; border-radius: var(--radius); box-shadow: 0 8px 30px #143a7809; }
 .stat {
   display: grid; grid-template-columns: auto auto; justify-content: center;
@@ -2566,11 +2572,11 @@ html { scroll-padding-top: var(--header-h); }
 }
 @media (max-width: 960px) {
   .hero { padding: 46px 0 36px; }
-  .hero-grid { justify-items: center; }
-  .hero-copy { text-align: center; }
+  .hero-grid { justify-items: center; min-height: 0; }
+  .hero-copy { text-align: center; padding-bottom: 0; }
   .hero-actions, .hero-meta { justify-content: center; }
-  .hero-visual { width: min(100%, 450px); }
-  .hero-visual .knot { margin: auto; width: 100%; }
+  .hero-visual { position: relative; width: 100%; min-width: 0; padding-bottom: 36px; }
+  .knot { position: relative; top: auto; left: -6vw; width: 122vw; translate: none; }
   .stat-icon { width: 36px; height: 36px; padding: 8px; }
 }
 @media (max-width: 720px) {
@@ -2587,7 +2593,7 @@ html { scroll-padding-top: var(--header-h); }
   .hero-actions .btn { padding: 11px 16px; font-size: 14px; }
   .hero-meta { margin-top: 20px; font-size: 12px; gap: 6px 14px; }
   .hero-meta span { gap: 4px; }
-  .hero-visual span { font-size: 9px; bottom: 0; }
+  .hero-visual span { font-size: 10px; }
   .stats { padding: 0; }
   .stat { padding: 20px 6px; gap: 0 10px; }
   .stat span { font-size: 12px; letter-spacing: 0; }

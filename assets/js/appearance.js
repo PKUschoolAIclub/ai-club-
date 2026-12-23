@@ -31,7 +31,27 @@
     if (!event.key || event.key === key) restore();
   });
   scheme.addEventListener("change", apply);
-  document.addEventListener("DOMContentLoaded", apply);
+  document.addEventListener("DOMContentLoaded", () => {
+    apply();
+    const cover = document.querySelector(".cover");
+    if (!cover) return;
+    const control = document.createElement("button");
+    control.className = "motion-toggle";
+    control.type = "button";
+    control.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true">' +
+      '<path class="pause" d="M5 4h3v12H5zM12 4h3v12h-3z"/>' +
+      '<path class="play" d="M5 3l12 7-12 7z"/></svg>';
+    function label() {
+      control.title = cover.classList.contains("paused") ? "播放封面动画" : "暂停封面动画";
+      control.setAttribute("aria-label", control.title);
+    }
+    control.addEventListener("click", () => {
+      cover.classList.toggle("paused");
+      label();
+    });
+    label();
+    cover.querySelector(".cover-foot nav").after(control);
+  });
   document.addEventListener("click", event => {
     if (!event.target.closest(".theme-toggle")) return;
     preference = root.dataset.theme === "dark" ? "light" : "dark";

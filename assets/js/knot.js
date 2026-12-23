@@ -19,9 +19,9 @@
     }
 
     vec3 project(vec3 p) {
-      p.xz = rotate(.18 + .21 * sin(.43*time) + tilt.x) * p.xz;
-      p.yz = rotate(.18 + .15 * sin(.61*time) + tilt.y) * p.yz;
-      p.xy = rotate(-.32 + .14 * sin(.32*time)) * p.xy;
+      p.xz = rotate(.18 + .46 * sin(.52*time) + tilt.x) * p.xz;
+      p.yz = rotate(.18 + .32 * sin(.68*time) + tilt.y) * p.yz;
+      p.xy = rotate(-.32 + .46 * sin(.42*time)) * p.xy;
       return p * vec3(96., 82., 94.);
     }
 
@@ -49,7 +49,7 @@
       if (particles) shell += .40 * pow(random(id * 2.13), 4.);
       float radius = shell * (62. + 10.*cos(phase + .8));
       vec3 point = center + radius * (normal * cos(angle) + binormal * sin(angle));
-      gl_Position = vec4((point.xy * .965 + vec2(-20., 5.)) / vec2(400., -333.333), 0., 1.);
+      gl_Position = vec4((point.xy * .91 + vec2(-9., 0.)) / vec2(400., -333.333), 0., 1.);
 
       float hue = 214. + 14.*sin(2.*t + 1.) + 7.*sin(a);
       float light = .49 + .15*sin(phase - .7) + .09*cos(4.*a) + .06*sin(.27*k);
@@ -158,8 +158,8 @@
   knot.addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse" || paused) return;
     const rect = knot.getBoundingClientRect();
-    targetX = .35 * ((event.clientX - rect.left) / rect.width - .5);
-    targetY = .35 * ((event.clientY - rect.top) / rect.height - .5);
+    targetX = .48 * ((event.clientX - rect.left) / rect.width - .5);
+    targetY = .48 * ((event.clientY - rect.top) / rect.height - .5);
   });
   knot.addEventListener("pointerleave", () => { targetX = targetY = 0; });
   toggle.addEventListener("click", () => { paused = !paused; sync(); });

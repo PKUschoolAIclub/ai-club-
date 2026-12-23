@@ -31,7 +31,7 @@
   --primary: #265fe4;
 }
 
-.theme-toggle, .cover nav a {
+.theme-toggle, .cover nav a, .motion-toggle {
   display: inline-grid;
   place-items: center;
   width: 40px;
@@ -42,7 +42,7 @@
   background: transparent;
   cursor: pointer;
 }
-.theme-toggle:hover, .cover nav a:hover {
+.theme-toggle:hover, .cover nav a:hover, .motion-toggle:hover {
   color: var(--mint);
   border-color: currentColor;
   background: var(--surface);
@@ -112,38 +112,37 @@
 .enter svg { transition: transform .25s; }
 .enter:hover { color: white; background: var(--primary); }
 .enter:hover svg { transform: translateX(4px); }
+/* 图形用整个封面定位，独立于正文的最大宽度。 */
 .sculpture {
-  position: relative;
-  justify-self: center;
-  width: min(100%, 66svh);
-}
-.sculpture img { width: 100%; height: auto; position: relative; }
-.sculpture::before {
-  content: "";
   position: absolute;
-  left: 19%;
-  bottom: -2%;
-  width: 62%;
-  height: 8%;
-  border-radius: 50%;
-  background: #102258;
-  opacity: .22;
-  filter: blur(23px);
+  left: 48vw;
+  top: 49%;
+  width: 74vw;
+  translate: 0 -50%;
+  pointer-events: none;
+  user-select: none;
+  --travel: 6%;
 }
+.sculpture img { width: 100%; height: auto; filter: drop-shadow(0 28px 34px #123d8829); }
 .cover-foot, .cover nav {
   display: flex;
   align-items: center;
   gap: 18px;
 }
 .cover-foot {
-  justify-content: space-between;
+  position: relative;
+  justify-self: start;
+  padding: 22px 0 32px;
   border-top: 1px solid var(--border);
-  padding: 22px 0 26px;
   font: 12px var(--font-mono);
   text-transform: uppercase;
   letter-spacing: .1em;
   color: var(--muted);
 }
+.cover-foot > span { margin-left: 10px; }
+.motion-toggle .play, .paused .motion-toggle .pause { display: none; }
+.paused .motion-toggle .play { display: block; }
+.motion-toggle svg { width: 17px; fill: currentColor; stroke: none; }
 .cover nav span { color: var(--text); font-weight: 600; }
 .cover nav b { margin: 0 4px; color: var(--dim); font-weight: 400; }
 .detail-header {
@@ -156,13 +155,26 @@
 .back-cover { color: var(--mint); font-size: 14px; font-weight: 600; }
 .back-cover:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
-  .sculpture img { animation: drift 9s ease-in-out infinite; }
+  /* 位移和旋转独立循环，让轮廓不断进出画面。 */
+  .sculpture { animation: float-form 10s ease-in-out -2.5s infinite; }
+  .sculpture img { animation: tilt-form 13s ease-in-out -3s infinite; }
+  [data-page="about"] .sculpture img { animation: spin-form 34s linear infinite; }
+  [data-page="join"] .sculpture img { animation: spin-form 42s linear infinite reverse; }
+  .cover.paused .sculpture, .cover.paused .sculpture img { animation-play-state: paused; }
   .cover-copy, .detail-header .container { animation: arrive .45s ease-out; }
-  @keyframes drift {
-    0%,100% { transform: translateY(0) rotate(0); }
-    50% { transform: translateY(-2%) rotate(3deg); }
+  @keyframes float-form {
+    0%, 100% { transform: translate(2%, var(--travel)) scale(.965); }
+    50% { transform: translate(-1%, calc(-1 * var(--travel))) scale(1.055); }
   }
+  @keyframes tilt-form {
+    0%, 100% { transform: rotate(-24deg); }
+    50% { transform: rotate(23deg); }
+  }
+  @keyframes spin-form { to { transform: rotate(1turn); } }
   @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle { display: none; }
 }
 
 /* 覆盖原浅色组件的固定底色与文字。 */
@@ -193,12 +205,21 @@
 }
 [data-theme="dark"] .knot { filter: brightness(1.45) saturate(.87); }
 [data-theme="dark"] #class-status.is-live { color: #68deba; }
-[data-theme="dark"] .sculpture::before { background: #010611; opacity: .65; }
+[data-theme="dark"] .sculpture img { filter: drop-shadow(0 28px 34px #01061166); }
 
 @media (max-width: 1080px) {
   [data-theme="dark"] .nav { background: var(--bg); }
 }
-@media (max-width: 760px) {
+@media (min-width: 761px) and (max-width: 1050px) {
+  .cover-foot > span { display: none; }
+}
+@media (min-width: 541px) and (max-width: 760px) and (orientation: landscape) {
+  .cover h1 { font-size: 7vw; margin: 14px 0 24px; }
+  .cover .eyebrow { font-size: 10px; }
+  .cover-foot { gap: 8px; padding: 12px 0; }
+  .cover-foot > span { display: none; }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 540px) {
   .cover {
     background:
       radial-gradient(ellipse 80% 42% at 58% 64%, var(--bloom), transparent),
@@ -206,20 +227,34 @@
       radial-gradient(ellipse 76% 52% at 12% 40%, var(--aura), transparent),
       var(--wash);
   }
-  .cover-stage { grid-template-columns: 1fr; align-content: center; gap: 16px; padding: 34px 0 26px; }
+  .cover-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: clamp(34px, 7svh, 70px) 0 0; }
+  .cover-stage::after { content: ""; min-height: 78vw; }
   .cover-copy { padding-left: 3%; }
   .cover .eyebrow { font-size: 11px; }
   .cover h1 { font-size: clamp(42px, 12vw, 74px); margin: 11px 0 22px; }
   .enter { padding: 11px 18px; font-size: 14px; gap: 18px; }
-  .sculpture { width: min(92%, 44svh, 420px); justify-self: end; }
-  .cover-foot { padding: 15px 0 20px; font-size: 10px; letter-spacing: .04em; gap: 8px; }
+  .sculpture {
+    width: auto;
+    height: min(136vw, calc(100% - 284px));
+    aspect-ratio: 1;
+    left: auto;
+    right: 0;
+    top: auto;
+    bottom: 8%;
+    translate: 27% 0;
+    --travel: 4%;
+  }
+  .cover-foot { padding: 15px 0 20px; font-size: 12px; letter-spacing: .04em; gap: 10px; border: 0; }
+  .cover-foot > span { display: none; }
+  .cover nav a, .motion-toggle { background: var(--surface); }
   .cover nav { gap: 10px; }
-  .cover nav a { width: 36px; height: 36px; }
+
   .cover nav b { margin: 0; }
 }
 @media (max-width: 375px) {
+  .sculpture { height: min(136vw, calc(100% - 248px)); }
   .header-inner { width: calc(100% - 24px); }
   .header-actions { gap: 5px; }
   .brand-text strong { font-size: 14px; }
-  .cover-foot > span { text-align: right; max-width: 110px; }
+
 }

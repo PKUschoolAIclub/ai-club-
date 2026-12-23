@@ -146,17 +146,6 @@ window.CLUB_CONTENT = {
   ],
   "projects": [
     {
-      "id": "f4ddac6091c94b87af1aa6f4c76437b2",
-      "title": "1",
-      "type": "2",
-      "status": "进行中",
-      "desc": "3",
-      "stack": [
-        "4"
-      ],
-      "url": "https://chalk-c3.seiue.com/"
-    },
-    {
       "id": "p-0",
       "title": "智能问答助手",
       "status": "已上线",

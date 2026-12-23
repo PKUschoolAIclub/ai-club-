@@ -7,7 +7,9 @@
   <meta name="description" content="北大附中人工智能社团（AI Club）：做主动的 AI 创造者。了解社团定位、技术路线与项目。">
   <meta name="theme-color" content="#f4f8fd">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="assets/js/appearance.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/appearance.css">
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/site.js" defer></script>
 </head>
@@ -15,19 +17,41 @@
   <div id="site-header"></div>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <p class="breadcrumb"><a href="index.html">首页</a> / 关于</p>
-        <h1>在 AI 时代，<br>做主动的创造者。</h1>
-        <p>
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="container cover-frame">
+        <div class="cover-stage">
+          <div class="cover-copy">
+            <p class="eyebrow">About us</p>
+            <h1 id="cover-title">关于我们</h1>
+            <a class="btn enter" href="#details">了解更多
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="sculpture" aria-hidden="true">
+            <img src="assets/img/about.webp" alt="" width="1280" height="1280">
+          </div>
+        </div>
+        <div class="cover-foot">
+          <nav aria-label="切换栏目">
+            <a href="join.html" aria-label="上一栏，加入我们" title="加入我们"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+            <span>01 <b>/</b> 04</span>
+            <a href="news.html" aria-label="下一栏，社团动态" title="社团动态"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </nav>
+          <span aria-hidden="true">FIG. 02 &nbsp; / &nbsp; Twisted torus</span>
+        </div>
+      </div>
+    </section>
+    <div id="details" tabindex="-1">
+      <div class="detail-header">
+        <div class="container">
+          <a class="back-cover" href="#main">← 返回封面</a>
+          <h1>社团理念</h1>
+          <p>
           北大附中人工智能社团（AI Club）。我们不满足于知道 AI 能做什么，
           更愿意理解它的原理，并负责任地用它改善身边的世界。
         </p>
+        </div>
       </div>
-      <div class="page-hero-art" aria-hidden="true">
-        <img src="assets/img/calligraphy.png" alt="">
-      </div>
-    </section>
 
     <!-- 简介 + 信念 -->
     <section class="section">
@@ -100,7 +124,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Learning path</p>
-            <h2>先懂原理，<br>再做项目。</h2>
+            <h2>学习路径</h2>
           </div>
           <p>先配 Python 的环境，从 Python 入门，再学习多层感知机（MLP）等现代 AI 大模型的基础。学习完之后，去深研自己感兴趣的方向，体验自己做项目。</p>
         </div>
@@ -125,12 +149,12 @@
       </div>
     </section>
 
-    <!-- 社团怎么运转 -->
+    <!-- 社团运作 -->
     <section class="section section-line">
       <div class="container split">
         <div class="reveal">
           <p class="eyebrow">How we run</p>
-          <h2 style="font-size:clamp(26px,3.4vw,36px);margin:14px 0 18px;letter-spacing:-.02em">社团怎么运转</h2>
+          <h2 style="font-size:clamp(26px,3.4vw,36px);margin:14px 0 18px;letter-spacing:-.02em">社团运作</h2>
           <p class="lead">
             没有复杂的层级。日常就是一起做项目、一起补课，遇到问题再决定下一步学什么。
           </p>
@@ -170,7 +194,7 @@
       <div class="container split">
         <div class="reveal">
           <p class="eyebrow">Culture</p>
-          <h2 style="font-size:clamp(26px,3.4vw,36px);margin:14px 0 18px;letter-spacing:-.02em">共同探索，<br>也把事做完。</h2>
+          <h2 style="font-size:clamp(26px,3.4vw,36px);margin:14px 0 18px;letter-spacing:-.02em">社团文化</h2>
           <p class="lead">
             社员会一起研读论文、复现模型、参与竞赛，为优化一个算法反复实验、讨论、协作调优。
           </p>
@@ -192,6 +216,7 @@
       </div>
     </section>
 
+    </div>
   </main>
 
   <div id="site-footer"></div>

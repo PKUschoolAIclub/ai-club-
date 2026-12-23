@@ -189,7 +189,10 @@
       "</a>" +
       '<nav class="nav" id="primary-nav" aria-label="主导航">' + links + "</nav>" +
       '<div class="header-actions">' +
-      '<a class="btn btn-sm btn-primary" href="join.html">了解招新 <span aria-hidden="true">↗</span></a>' +
+      '<button class="theme-toggle" type="button" aria-label="切换亮暗模式">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13a9 9 0 0 1-10-10A9.1 9.1 0 1 0 21 13Z"/>' +
+      '<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>' +
+      '<a class="btn btn-sm btn-primary" href="join.html#details">了解招新 <span aria-hidden="true">↗</span></a>' +
       '<button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="primary-nav"><span></span></button>' +
       "</div>" +
       "</div>" +
@@ -209,6 +212,7 @@
       if (e.target.closest("a")) {
         nav.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "打开菜单");
       }
     });
 
@@ -216,6 +220,7 @@
       if (e.key === "Escape" && nav.classList.contains("open")) {
         nav.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "打开菜单");
         toggle.focus();
       }
     });
@@ -384,10 +389,18 @@
       btn.addEventListener("click", function () { dialog.close(); });
     });
     dialog.addEventListener("close", function () {
-      try { history.replaceState(null, "", location.pathname); } catch (err) {}
+      if (!dialog.open &&
+          DATA.news.some(function (n) { return n.id === location.hash.slice(1); })) {
+        history.replaceState(null, "", "#details");
+      }
     });
 
-    if (location.hash) openNews(location.hash.slice(1));
+    function syncArticle() {
+      if (dialog.open) dialog.close();
+      if (location.hash) openNews(location.hash.slice(1));
+    }
+    window.addEventListener("hashchange", syncArticle);
+    syncArticle();
   }
 
   /* ---------------- 活动页 ---------------- */
@@ -845,6 +858,16 @@
       }
     });
   }
+
+  // 封面与详情互换时，浏览器第一次定位的锚点可能仍被隐藏。
+  function focusSection() {
+    var target = document.getElementById(location.hash.slice(1) || "main");
+    if (!target || !document.querySelector(".cover")) return;
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: "instant" });
+  }
+  window.addEventListener("hashchange", focusSection);
 
   /* ---------------- 启动 ---------------- */
   function boot() {

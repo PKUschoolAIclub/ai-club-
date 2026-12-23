@@ -7,7 +7,9 @@
   <meta name="description" content="北大附中人工智能社团招新安排与常见问题。当前暂未开放线上报名；社团课时间为每周一、周三 17:10–18:30。">
   <meta name="theme-color" content="#f4f8fd">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="assets/js/appearance.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/appearance.css">
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/site.js" defer></script>
 </head>
@@ -15,23 +17,41 @@
   <div id="site-header"></div>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <p class="breadcrumb"><a href="index.html">首页</a> / 招新</p>
-        <h1>不需要先变厉害，<br>再来加入我们。</h1>
-        <p>
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="container cover-frame">
+        <div class="cover-stage">
+          <div class="cover-copy">
+            <p class="eyebrow">Join us</p>
+            <h1 id="cover-title">加入我们</h1>
+            <a class="btn enter" href="#details">了解更多
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="sculpture" aria-hidden="true">
+            <img src="assets/img/join.webp" alt="" width="1280" height="1280">
+          </div>
+        </div>
+        <div class="cover-foot">
+          <nav aria-label="切换栏目">
+            <a href="works.html" aria-label="上一栏，活动与项目" title="活动与项目"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+            <span>04 <b>/</b> 04</span>
+            <a href="about.html" aria-label="下一栏，关于我们" title="关于我们"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </nav>
+          <span aria-hidden="true">FIG. 05 &nbsp; / &nbsp; Wave ring</span>
+        </div>
+      </div>
+    </section>
+    <div id="details" tabindex="-1">
+      <div class="detail-header">
+        <div class="container">
+          <a class="back-cover" href="#main">← 返回封面</a>
+          <h1>招新信息</h1>
+          <p>
           招新不设笔试，也不要求你写过代码。我们只想确认两件事：你对什么好奇，
           以及你愿不愿意为它花时间。
         </p>
-      </div>
-      <aside class="hero-aside" aria-hidden="true">
-        <p class="hero-aside-label">// START HERE</p>
-        <div class="hero-aside-tags">
-          <span>零基础</span><span>Python</span><span>项目制</span>
         </div>
-        <p class="hero-aside-note">社课：每周一、周三 17:10–18:30 · 南楼科技大厅 x102</p>
-      </aside>
-    </section>
+      </div>
 
     <section class="section">
       <div class="container join-layout">
@@ -150,6 +170,7 @@
         <div id="join-group"></div>
       </div>
     </section>
+    </div>
   </main>
 
   <div id="site-footer"></div>

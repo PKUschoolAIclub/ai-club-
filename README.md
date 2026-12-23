@@ -19,6 +19,8 @@ pkus-ai-club/
 │  ├─ js/data.js       社团信息、成员和常见问题
 │  ├─ js/content.js    后台发布的动态、活动和项目
 │  ├─ js/site.js       导航/页脚注入、列表渲染、筛选、弹窗、表单
+│  ├─ css/appearance.css   亮暗配色、封面和详情布局
+│  ├─ js/appearance.js    主题记忆与页面初始状态
 │  ├─ js/knot.js       首页三叶结动画与播放控制
 │  └─ img/             社团徽章与书法字（见第 4 节）
 ├─ serverless/
@@ -81,7 +83,7 @@ var NAV = [
 
 ### 3.3 改颜色 / 字体 / 圆角
 
-全部集中在 `assets/css/style.css` 顶部的 `:root`：
+基础变量集中在 `assets/css/style.css` 顶部的 `:root`：
 
 ```css
 --bg: #f8faff;
@@ -94,6 +96,8 @@ var NAV = [
 ```
 
 头像和状态圆点保留正圆。首页三叶结由 `assets/js/knot.js` 使用 WebGL 2 实时绘制。鼠标移动可以改变视角，左下角按钮可以暂停或继续。滚出视口或切换标签页后会暂停渲染。系统开启“减少动态效果”或浏览器不支持 WebGL 2 时，默认展示 `assets/img/knot.webp`。
+
+首次打开跟随系统亮暗偏好，导航栏的月亮或太阳按钮可以切换主题。选择保存在当前浏览器的 `pkus-theme` 中。四个内页默认打开封面，链接加 `#details` 可直达详情。活动、项目、招新联系方式和动态文章的原有锚点仍可直接访问。
 
 ### 3.4 社课状态与北京时间
 
@@ -126,7 +130,7 @@ window.__AI_CLUB_TEST_NOW__ = Date.parse("2026-12-09T17:20:00+08:00");
 | `assets/img/logo-mark.svg` | 只有 A+i 徽章，已裁掉下方文字 | 页头、页脚、浏览器图标、首页背景水印 |
 | `assets/img/club-badge.svg` | 完整徽章（含阴影字，字为深色） | 需要浅色背景时使用 |
 | `assets/img/logo-lockup.svg` | 完整标识，下方文字已改为浅色 | 深色海报、幻灯片、封面 |
-| `assets/img/calligraphy.png` | 书法「人工智能社团」，白底已转透明、墨色改为浅蓝 | 关于页右上角装饰 |
+| `assets/img/calligraphy.png` | 书法「人工智能社团」，白底已转透明、墨色改为浅蓝 | 备用素材 |
 | `assets/img/wechat-group.png` | 企业微信招新群二维码（当前这张 12 月 16 日前有效） | 招新页底部「扫码进群」卡片 |
 
 ### 招新群二维码
@@ -140,7 +144,7 @@ window.__AI_CLUB_TEST_NOW__ = Date.parse("2026-12-09T17:20:00+08:00");
 替换成官方版本时，保持文件名不变即可，全站会自动生效。
 
 - 徽章是矢量 SVG，任意放大不糊；页头显示尺寸约 38px。
-- 书法字原图若有更高分辨率版本，直接覆盖 `calligraphy.png` 即可，CSS 会自适应宽度。
+- 四张封面图位于 `assets/img/`，按页面同名的 WebP 文件保存。替换时采用正方形透明背景。颗粒纹理来自 `grain.svg`。
 - 若换用位图徽章（PNG），把 `logo-mark.svg` 换名并同步修改 `style.css` 与 `site.js` 中的三处引用。
 
 ---

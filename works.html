@@ -7,7 +7,9 @@
   <meta name="description" content="北大附中人工智能社团的项目成果与活动安排：问答助手、3D 校园地图、错题集、校园小工具集，以及社课与期中小测。">
   <meta name="theme-color" content="#f4f8fd">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="assets/js/appearance.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/appearance.css">
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/content.js" defer></script>
   <script src="assets/js/site.js" defer></script>
@@ -16,23 +18,41 @@
   <div id="site-header"></div>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <p class="breadcrumb"><a href="index.html">首页</a> / 活动与项目</p>
-        <h1>在做的事，<br>和做出来的东西。</h1>
-        <p>
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="container cover-frame">
+        <div class="cover-stage">
+          <div class="cover-copy">
+            <p class="eyebrow">Activities & Projects</p>
+            <h1 id="cover-title">活动与项目</h1>
+            <a class="btn enter" href="#details">了解更多
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="sculpture" aria-hidden="true">
+            <img src="assets/img/works.webp" alt="" width="1280" height="1280">
+          </div>
+        </div>
+        <div class="cover-foot">
+          <nav aria-label="切换栏目">
+            <a href="news.html" aria-label="上一栏，社团动态" title="社团动态"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+            <span>03 <b>/</b> 04</span>
+            <a href="join.html" aria-label="下一栏，加入我们" title="加入我们"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </nav>
+          <span aria-hidden="true">FIG. 04 &nbsp; / &nbsp; Modular cube</span>
+        </div>
+      </div>
+    </section>
+    <div id="details" tabindex="-1">
+      <div class="detail-header">
+        <div class="container">
+          <a class="back-cover" href="#main">← 返回封面</a>
+          <h1>活动与项目</h1>
+          <p>
           <span id="project-summary"></span>社课固定在每周一、周三 17:10–18:30，
           地点是南楼科技大厅 x102。
         </p>
-      </div>
-      <aside class="hero-aside" aria-hidden="true">
-        <p class="hero-aside-label">// AI STACK</p>
-        <div class="hero-aside-tags">
-          <span>Python</span><span>MLP</span><span>CNN</span><span>Transformer</span><span>RAG</span>
         </div>
-        <p class="hero-aside-note">从 Python 入门，到模型原理，再到自己做项目。</p>
-      </aside>
-    </section>
+      </div>
 
     <!-- 项目 -->
     <section class="section" id="projects">
@@ -79,13 +99,14 @@
       <div class="container">
         <div class="cta-band reveal">
           <div>
-            <h2>想参加，或者想做点别的？</h2>
+            <h2>参与社团</h2>
             <p>活动报名、项目提议、合作外联，都可以在招新页底部找到我们。</p>
           </div>
           <a class="btn btn-primary" href="join.html#contact">联系我们 <span class="arrow">→</span></a>
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <div id="site-footer"></div>

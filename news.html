@@ -7,7 +7,9 @@
   <meta name="description" content="北大附中人工智能社团的动态：项目进展、社团安排与活动记录。">
   <meta name="theme-color" content="#f4f8fd">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="assets/js/appearance.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/appearance.css">
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/content.js" defer></script>
   <script src="assets/js/site.js" defer></script>
@@ -16,20 +18,38 @@
   <div id="site-header"></div>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <p class="breadcrumb"><a href="index.html">首页</a> / 动态</p>
-        <h1>新闻与公告</h1>
-        <p>社课安排、活动回顾、招新通知与项目进展。所有正式通知都会先发布在这里。</p>
-      </div>
-      <aside class="hero-aside" aria-hidden="true">
-        <p class="hero-aside-label">// RECENT</p>
-        <div class="hero-aside-tags">
-          <span>社课</span><span>活动</span><span>项目</span>
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="container cover-frame">
+        <div class="cover-stage">
+          <div class="cover-copy">
+            <p class="eyebrow">News</p>
+            <h1 id="cover-title">社团动态</h1>
+            <a class="btn enter" href="#details">了解更多
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="sculpture" aria-hidden="true">
+            <img src="assets/img/news.webp" alt="" width="1280" height="1280">
+          </div>
         </div>
-        <p class="hero-aside-note">社团动态按日期排列，点击卡片查看全文。</p>
-      </aside>
+        <div class="cover-foot">
+          <nav aria-label="切换栏目">
+            <a href="about.html" aria-label="上一栏，关于我们" title="关于我们"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+            <span>02 <b>/</b> 04</span>
+            <a href="works.html" aria-label="下一栏，活动与项目" title="活动与项目"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </nav>
+          <span aria-hidden="true">FIG. 03 &nbsp; / &nbsp; Layered sphere</span>
+        </div>
+      </div>
     </section>
+    <div id="details" tabindex="-1">
+      <div class="detail-header">
+        <div class="container">
+          <a class="back-cover" href="#main">← 返回封面</a>
+          <h1>新闻与公告</h1>
+          <p>社课安排、活动回顾、招新通知与项目进展。所有正式通知都会先发布在这里。</p>
+        </div>
+      </div>
 
     <section class="section">
       <div class="container">
@@ -49,6 +69,7 @@
       </div>
       <div class="modal-body" data-modal-body></div>
     </dialog>
+    </div>
   </main>
 
   <div id="site-footer"></div>
